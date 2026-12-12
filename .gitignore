@@ -1,5 +1,15 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+# Node / Next.js
 node_modules/
 .next/
+# Tests
+test-results/
+playwright-report/
+frontend/tests/shots/
+# Secrets
 .env
-dist/
-build/
+.env.local

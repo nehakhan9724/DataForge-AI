@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* New Era (Apple light) tokens, from the New Era design system, plus Visual Data's ocean accent. */
+@theme {
+  --color-canvas: #f2f2f7;
+  --color-surface: #ffffff;
+  --color-inset: #ececf0;
+  --color-hover: #ececf1;
+  --color-fg: #000000;
+  --color-fg-2: #6c6c70;
+  --color-graphite: #1d1d1f;
+  --color-graphite-hover: #3a3a3c;
+  --color-border: #e5e5ea;
+  --color-hairline: rgb(60 60 67 / 0.18);
+  --color-fill-1: rgb(120 120 128 / 0.12);
+  --color-fill-2: rgb(120 120 128 / 0.2);
+  --color-ocean: #0a5bc4;
+  --color-ocean-deep: #073f8a;
+  --color-ocean-tint: #e8f0fc;
+  --color-success: #248a3d;
+  --color-success-tint: #e7f6eb;
+  --color-warning: #b25000;
+  --color-warning-tint: #fff2e0;
+  --color-error: #d70015;
+  --color-error-tint: #ffe9ea;
+  --color-focus: #007aff;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-field: 10px;
+  --radius-card: 20px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 10px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 10px 30px -6px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 28px 64px -12px rgb(0 0 0 / 0.22), 0 6px 16px rgb(0 0 0 / 0.06);
+
+  --ease-ne: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection { background: rgb(0 122 255 / 0.2); }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 8px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(60 60 67 / 0.28) transparent; }
+}
+
+/* Gloss: the New Era highlight on raised controls. */
+@utility gloss {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), var(--shadow-sm);
+}
+@utility material {
+  background: rgb(255 255 255 / 0.78);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-inset) 25%, #f6f6f9 37%, var(--color-inset) 63%);
+  background-size: 400% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Silk canvas fallback (no WebGL): layered ocean gradients. */
+.silk { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.silk-fallback {
+  background:
+    radial-gradient(120% 90% at 100% 60%, #052a63 0%, #0a4ea8 35%, rgb(120 168 225 / 0.6) 62%, transparent 80%),
+    linear-gradient(115deg, #fcfdff 30%, #dbe8f8 55%, #6f9fd9 78%, #0b3f86 100%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .material { background: #fff; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
